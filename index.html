@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR コード</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="title-row">
+        <h1 id="title">QR コード</h1>
+        <div class="group">
+          <label id="lang-label" for="lang-select">言語</label>
+          <select id="lang-select">
+            <option value="ja" selected>日本語</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <p id="subtitle"></p>
+
+      <nav class="tab-bar" role="tablist">
+        <button id="tab-gen" class="tab active" role="tab" aria-selected="true" aria-controls="panel-gen" type="button">生成</button>
+        <button id="tab-scan" class="tab" role="tab" aria-selected="false" aria-controls="panel-scan" type="button">スキャン</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Generator Panel -->
+      <section id="panel-gen" role="tabpanel" aria-labelledby="tab-gen">
+        <div class="gen-layout">
+          <div class="gen-controls">
+            <div class="field">
+              <textarea
+                id="text-input"
+                rows="3"
+                placeholder="テキストまたは URL を入力…"
+                maxlength="2953"
+                aria-label="QR input text"
+              ></textarea>
+              <div class="input-meta">
+                <span id="char-count" class="muted"></span>
+                <p id="error-msg" class="error" hidden></p>
+              </div>
+            </div>
+
+            <div class="field row">
+              <label id="size-label" for="size-input">サイズ</label>
+              <input type="range" id="size-input" min="100" max="500" step="10" value="256" />
+              <span id="size-value" class="muted">256px</span>
+            </div>
+
+            <div class="field row">
+              <label id="ec-label" for="ec-select">誤り訂正</label>
+              <select id="ec-select">
+                <option value="L">L — 低（7%）</option>
+                <option value="M" selected>M — 中（15%）</option>
+                <option value="Q">Q — 高（25%）</option>
+                <option value="H">H — 最高（30%）</option>
+              </select>
+            </div>
+
+            <div class="field row color-row">
+              <div class="color-group">
+                <label id="fg-label" for="fg-input">前景色</label>
+                <input type="color" id="fg-input" value="#000000" />
+              </div>
+              <div class="color-group">
+                <label id="bg-label" for="bg-input">背景色</label>
+                <input type="color" id="bg-input" value="#ffffff" />
+              </div>
+            </div>
+
+            <button id="download-btn" type="button" class="primary" disabled>PNG ダウンロード</button>
+          </div>
+
+          <div class="gen-preview">
+            <canvas id="qr-canvas" width="256" height="256" aria-label="QR code preview"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scanner Panel -->
+      <section id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+        <div class="scan-layout">
+          <div class="video-wrap">
+            <video id="scan-video" autoplay playsinline muted aria-label="Camera feed"></video>
+          </div>
+
+          <p id="unsupported-msg" class="error" hidden></p>
+
+          <button id="camera-btn" type="button" class="primary">カメラを起動</button>
+
+          <div class="result-box">
+            <p id="scan-result-label" class="label">スキャン結果</p>
+            <p id="scan-result" class="scan-result muted">QR コードを検出していません</p>
+            <div class="result-actions">
+              <button id="copy-btn" type="button" class="secondary" disabled>コピー</button>
+              <button id="open-btn" type="button" class="secondary" hidden>URLを開く</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="footer">SEN Portfolio #043 — vanilla JS、ゼロ依存</span>
+    </footer>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
