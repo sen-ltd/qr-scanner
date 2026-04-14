@@ -41,3 +41,10 @@ npm test
 ## ライセンス
 
 MIT. See [LICENSE](./LICENSE).
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/qr-scanner/
+- 📝 dev.to: https://dev.to/sendotltd/writing-a-qr-code-encoder-from-scratch-reed-solomon-masking-and-all-4815
+<!-- /sen-publish:links -->
